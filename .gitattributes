@@ -1,4 +1,5 @@
 # Preserve strict line endings for cross-platform execution
 *.command text eol=lf
 *.sh text eol=lf
-*.cmd text eol=crlf
+# stored as CRLF so raw GitHub downloads run on Windows
+*.cmd -text

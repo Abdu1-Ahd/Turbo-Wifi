@@ -1,102 +1,114 @@
-# Turbo-WiFi 🚀
+# Turbo-WiFi
 
-> **Autonomous Kernel-Level Network Engine & Wi-Fi SpeedBoost for Windows, macOS & Linux**  
-> Lightweight, zero-dependency scripts (`TurboWiFi.cmd` for Windows, `TurboWiFi.command` for macOS/Linux) that diagnose home Wi-Fi bottlenecks, auto-steer to 5 GHz, unlock kernel TCP parameters, and accelerate web lookups with zero user friction.
+Find what is slowing down your Wi-Fi, fix only what can be fixed on your computer, and undo it exactly.
 
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Abdu1--Ahd%2FTurbo--Wifi-blue?logo=github)](https://github.com/Abdu1-Ahd/Turbo-Wifi)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6)](https://github.com/Abdu1-Ahd/Turbo-Wifi)
-[![Architecture](https://img.shields.io/badge/Architecture-Zero--Dependency%20Scripts-success)](https://github.com/Abdu1-Ahd/Turbo-Wifi)
+One script per platform: `TurboWiFi.cmd` for Windows, `TurboWiFi.command` for macOS and Linux. Nothing to install.
+
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
----
+## What it does
 
-## ⚡ Quick Start (For Anyone)
+1. **Measures first.** Pings your router and the internet 20 times each, times your DNS against Cloudflare and Google, and reads your band, channel and signal.
+2. **Shows what it found** and what it would change. Nothing changes until you press a key.
+3. **Applies, reads each setting back, and measures again.** If the difference is within normal variation, it says "no measurable change".
+4. **Undoes exactly** what it changed, including removing settings that did not exist before.
 
-### 🪟 Windows Users
+It cannot make your internet plan faster, and it cannot fix a weak signal. When the problem is your router or your distance from it, it says so.
 
-#### Option 1: 1-Click Run
-1. Download **[`TurboWiFi.cmd`](https://raw.githubusercontent.com/Abdu1-Ahd/Turbo-Wifi/main/TurboWiFi.cmd)**.
-2. Double-click it.
-3. Click **"Yes"** on the Windows UAC permission prompt.
-4. It automatically optimizes everything in **~1.3 seconds** and outputs a verified scorecard!
+## Run it
 
-#### Option 2: 1-Line PowerShell Command
-Open PowerShell as Administrator and run:
+[![Download for your device](https://img.shields.io/badge/%E2%AC%87_Download-for_your_device-0969da?style=for-the-badge)](https://abdu1-ahd.github.io/Turbo-Wifi/#download)
+
+The button picks the file for your computer. You can also follow the steps below.
+
+### Windows 10 / 11
+
+Download [`TurboWiFi.cmd`](https://raw.githubusercontent.com/Abdu1-Ahd/Turbo-Wifi/main/TurboWiFi.cmd) and double-click it. Windows asks for administrator permission.
+
+Or in PowerShell (run as administrator to apply changes):
+
 ```powershell
 irm https://raw.githubusercontent.com/Abdu1-Ahd/Turbo-Wifi/main/TurboWiFi.cmd | iex
 ```
 
-### 🍎 macOS & 🐧 Linux Users
+### macOS and Linux
 
-#### Option 1: 1-Click Run
-1. Download **[`TurboWiFi.command`](https://raw.githubusercontent.com/Abdu1-Ahd/Turbo-Wifi/main/TurboWiFi.command)**.
-2. Double-click it (or run `./TurboWiFi.command` in Terminal).
-3. Enter your password when prompted for administrator privileges.
+Download [`TurboWiFi.command`](https://raw.githubusercontent.com/Abdu1-Ahd/Turbo-Wifi/main/TurboWiFi.command), then in the folder where you saved it:
 
-#### Option 2: 1-Line Terminal Command
-Open Terminal and run:
+```bash
+bash TurboWiFi.command
+```
+
+On macOS you can double-click it after `chmod +x TurboWiFi.command`. If Gatekeeper blocks it, right-click it and choose Open.
+
+Or without downloading first:
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Abdu1-Ahd/Turbo-Wifi/main/TurboWiFi.command | sudo bash
 ```
 
----
+Running a script from the internet as administrator means trusting it. It is a single readable file: read it first if you want to.
 
-## 🔍 The 4 Hidden Wi-Fi Bottlenecks It Solves
+## Options
 
-1. **Trapped on 2.4 GHz (Single-SSID / Smart Connect Trap)**:
-   - *Problem*: Modern routers often merge 2.4 GHz and 5 GHz under one name. Windows frequently gets trapped on 2.4 GHz, capping speeds at ~50–80 Mbps.
-   - *Fix*: Autonomously overrides driver band preference to **5 GHz First** (Intel, Realtek, MediaTek, Qualcomm).
-2. **High-Latency ISP DNS (+200 ms Penalty)**:
-   - *Problem*: Default ISP or unoptimized DNS resolvers add 150–300 ms delays to every single link clicked.
-   - *Fix*: Routes all domain lookups through **Cloudflare (`1.1.1.1`)** and **Google (`8.8.8.8`)** with native Windows 11 **Encrypted DNS-over-HTTPS (DoH)**.
-3. **Wi-Fi Card Sleep Throttling (Micro-Stutter in Games/Calls)**:
-   - *Problem*: Windows default power plans place Wi-Fi cards into low-power D3 sleep states when idle, causing 50–100 ms latency spikes.
-   - *Fix*: Dynamically locks wireless adapter power schemes to **Maximum Performance**.
-4. **Windows P2P Upload Bandwidth Theft**:
-   - *Problem*: Windows Delivery Optimization silently uploads update files to other PCs across the internet.
-   - *Fix*: Shuts down P2P upload seeding (`DODownloadMode = 0`), reclaiming 100% of your upload pipe.
-
----
-
-## 🛠 Deep Kernel & System Optimizations Applied
-
-| Optimization | Kernel / Registry Parameter | Benefit |
+| Option | Effect | Needs admin |
 |---|---|---|
-| **Initial RTO Reduction** | `netsh int tcp set global initialrto=300` | Cuts packet-drop timeout recovery from 1000 ms to 300 ms. |
-| **Multi-Core Offload (RSS & RSC)**| `rss=enabled` & `rsc=enabled` | Distributes Wi-Fi packet processing across all CPU cores, cutting CPU usage by 30%. |
-| **TCP ECN** | `ecncapability=enabled` | Explicit Congestion Notification reduces bufferbloat packet drops. |
-| **Sliding Window Validation** | `autotuninglevel=normal` | Guarantees full Bandwidth-Delay Product (BDP) gigabit scaling. |
-| **Hardware 5G Roaming** | Realtek `PreferBand`, Intel `BandPreference` | Forces hardware 5 GHz antenna priority on unified single-SSID networks. |
-| **Hardware MIMO Streams** | `MIMOPowerSaveMode = Disabled` (SMPS) | Keeps all antennas/spatial streams active; prevents adapter falling back to 1x1 sleep. |
-| **Multimedia Unthrottle** | `NetworkThrottlingIndex = 0xFFFFFFFF` | Disables Windows network packet throttling during multimedia, gaming, and calls. |
-| **Packet Coalescing Off** | `PacketCoalescing = Disabled` | Eliminates packet delivery latency buffering for gaming and VoIP. |
-| **Kernel Device Backlog** | `net.core.netdev_max_backlog = 16384` | Expands input packet buffer queue to prevent burst dropouts. |
-| **Wi-Fi RF Diagnostics** | Physical PHY rate, channel, RSSI | Live link speed telemetry and bottleneck advisory. |
-| **Encrypted DoH (Win 11)** | `DohTemplate: https://cloudflare-dns.com` | Encrypts lookups via HTTP/2 persistent connection pooling. |
-| **P2P Upload Shutoff** | `DeliveryOptimization: DODownloadMode = 0` | 100% upload bandwidth reclaimed from Windows Update torrenting. |
-| **Atomic Rollback Snapshot** | `HKCU:\Software\TurboWiFi\Snapshot` | Serializes previous state before modifying; press **`[U]`** for 1-key exact restoration. |
+| *(none)* | Diagnose, then choose with a key | for changes |
+| `--diagnose` | Report only, changes nothing | no |
+| `--apply` | Apply the recommended settings (never DNS) | yes |
+| `--undo` (or `--restore`, `-u`) | Put back what Turbo-WiFi changed | yes |
+| `--help` | Show usage | no |
 
----
+Keys: `[A]` apply, `[D]` switch DNS, `[T]` load test, `[U]` undo, `[Esc]` exit.
 
-## 🛡 100% Safe with 1-Key Undo (`[U]`)
+## What it can change
 
-`Turbo-WiFi` records an atomic pre-flight snapshot in your Windows registry (`HKCU:\Software\TurboWiFi\Snapshot`) before touching any settings. 
+| Setting | Platform | When |
+|---|---|---|
+| Wi-Fi power saving, plugged in | Windows | It is on |
+| Preferred band to 5 GHz | Windows | It prefers 2.4 GHz, or has no preference on a card without 6 GHz. A 6 GHz preference is left alone |
+| Antenna (MIMO) power saving off | Windows | The driver offers a real "off" option |
+| Windows Update peer uploads to local network only | Windows | It is set to upload to PCs on the internet |
+| Wi-Fi power saving off | Linux | It is on. May reset when you reconnect or reboot |
+| DNS | all | Only when you press `[D]` |
 
-If you ever want to revert back to your exact original baseline:
-* Press **`[U]`** at the end of the script, or run it again and hit `[U]`. It replays your original DNS, ECN, and power settings byte-for-byte.
+On macOS there is no local setting worth changing, so it is diagnosis, advice and optional DNS.
 
----
+Changing a Windows driver setting restarts the Wi-Fi adapter, so your connection drops for a few seconds.
 
-## 📱 What About Mobile Phones (iOS & Android)?
+## DNS and privacy
 
-Mobile phones cannot run `.cmd` scripts directly, but you can get the exact same speedup:
+`[D]` appears only if Cloudflare or Google answers clearly faster than your current DNS, and never on a VPN, a login page, or a network it recognises as a work network (a company-joined Windows PC, or an internal-looking domain name). It cannot recognise every one. Switching means that company sees the names you look up instead of your current provider. If your current DNS blocks ads or adult content, switching loses that. On macOS the change applies to every Wi-Fi network until you undo it.
 
-1. **The 1-Tap App**: Install the free **[`1.1.1.1` by Cloudflare](https://1.1.1.1/)** app on iOS / Android and toggle it ON.
-2. **Android Native**: Go to Settings → Network & Internet → Private DNS → choose *Private DNS hostname* and enter **`1.1.1.1`**.
-3. **iPhone Native**: Settings → Wi-Fi → tap `(i)` next to your home network → turn **Private Wi-Fi Address** to **OFF** (stops DHCP lease drops) and set DNS to **Manual: `1.1.1.1`**.
+## The load test
 
----
+`[T]` downloads about 50 MB while pinging. If latency jumps during a download, your router is queueing too much. Look for **SQM** or **Smart Queue** in its settings. That fixes lag while others stream, which no setting on your computer can.
 
-## 📜 License
+## Undo
 
-MIT License © 2026 [Abdul Ahad Zawiar](https://github.com/Abdu1-Ahd).
+Run it again and press `[U]`, or use `--undo`. Saved values live where only an administrator can write: `HKLM\SOFTWARE\TurboWiFi` (Windows), `/var/db/turbowifi` (macOS), `/var/lib/turbowifi` (Linux).
+
+If you used version 1, press `[L]` to remove its old settings. Version 1 did not save everything, so some are returned to system defaults.
+
+## Phones
+
+A phone cannot run these scripts. To use Cloudflare DNS on a phone:
+
+- **Android:** Settings, Network & internet, Private DNS, *Private DNS provider hostname*, enter `one.one.one.one`. If your device requires an address, use `1.1.1.1`.
+- **iPhone / iPad:** install Cloudflare's [1.1.1.1 app](https://one.one.one.one/), or set DNS to manual under your Wi-Fi network's details.
+
+## Development
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/test_windows.ps1
+```
+
+```bash
+bash tests/test_unix.sh
+```
+
+The tests replace every system tool with a fake, so they do not change your network.
+
+## License
+
+[MIT](LICENSE)
