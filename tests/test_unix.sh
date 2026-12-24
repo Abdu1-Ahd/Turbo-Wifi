@@ -373,8 +373,14 @@ group_elevation() {
 # elevation / tty / piped
 reset; FAKE_ROOT=0
 run main --apply
-check "non-root --apply elevates with absolute path (rc=$rc log: $(cat "$F/log" 2>/dev/null) out: ${out:0:300})" logged "sudo bash $SCRIPT --apply"
+# Sourced under bash 3.2, find_self sees this test file; the probe below checks a real run.
+find_self; check "find_self gives an absolute path" [ "${SELF#/}" != "$SELF" ]
+check "non-root --apply elevates with absolute path" logged "sudo bash $SELF --apply"
 check "non-root parent changes nothing itself" [ "$(get ps.wlan0)" = on ]
+probe="$SB/probe.command"
+real_sed 's/main "$@"; exit $?/find_self; echo "$SELF"; exit/' "$SCRIPT" > "$probe"
+run "$BASH" "$probe"
+check "a run script finds its own path (got: $out)" [ "$out" -ef "$probe" ]
 real_find_self="$(declare -f find_self)"; find_self() { SELF=""; }
 run main --apply
 check "piped non-root --apply exits 1" [ "$rc" = 1 ]
