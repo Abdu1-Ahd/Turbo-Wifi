@@ -373,7 +373,7 @@ group_elevation() {
 # elevation / tty / piped
 reset; FAKE_ROOT=0
 run main --apply
-check "non-root --apply elevates with absolute path" logged "sudo bash $SCRIPT --apply"
+check "non-root --apply elevates with absolute path (rc=$rc log: $(cat "$F/log" 2>/dev/null) out: ${out:0:300})" logged "sudo bash $SCRIPT --apply"
 check "non-root parent changes nothing itself" [ "$(get ps.wlan0)" = on ]
 real_find_self="$(declare -f find_self)"; find_self() { SELF=""; }
 run main --apply
