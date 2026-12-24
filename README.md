@@ -6,6 +6,10 @@ One script per platform: `TurboWiFi.cmd` for Windows, `TurboWiFi.command` for ma
 
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
+**[Website](https://abdu1-ahd.github.io/Turbo-Wifi/)**
+
+![A read-only Turbo-Wifi report on a Windows PC](docs/assets/diagnose.png)
+
 ## What it does
 
 1. **Measures first.** Pings your router and the internet 20 times each, times your DNS against Cloudflare and Google, and reads your band, channel and signal.
